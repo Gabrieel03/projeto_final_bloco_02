@@ -1,13 +1,17 @@
-import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
+import { forwardRef, HttpException, HttpStatus, Inject, Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { DeleteResult, ILike, Repository } from "typeorm";
+import { DeleteResult, ILike, In, Repository } from "typeorm";
 import { Produto } from "../entities/produto.entity";
+import { UsuarioModule } from "../../usuario/usuario.module";
+import { UsuarioService } from "../../usuario/service/usuario.service";
 
 @Injectable()
 export class ProdutoService {
     constructor(
         @InjectRepository(Produto)
-        private produtoRepository: Repository<Produto>
+        private produtoRepository: Repository<Produto>,
+        @Inject(forwardRef(()=> UsuarioService))
+        private usuarioService: UsuarioService
     ) { }
 
     async findAll(): Promise<Produto[]> {

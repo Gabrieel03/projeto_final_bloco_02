@@ -13,6 +13,9 @@ export class CategoriaService {
 
     async findAll(): Promise<Categoria[]> {
         return await this.CategoriaRepository.find({
+            relations: {
+                produto: true
+            }
         });
     }
 
@@ -20,6 +23,10 @@ export class CategoriaService {
         let categoria = await this.CategoriaRepository.findOne({
             where: {
                 id
+            },
+
+            relations: {
+                produto: true
             }
         });
 
@@ -33,9 +40,24 @@ export class CategoriaService {
         return await this.CategoriaRepository.find({
             where: {
                 nome: ILike(`%${nome}%`)
+            },
+            relations: {
+                produto: true
             }
         })
     }
+
+    async findByDescricao(descricao: string): Promise<Categoria[]> {
+        return await this.CategoriaRepository.find({
+            where: {
+                descricao: ILike(`%${descricao}%`)
+            },
+            relations: {
+                produto: true
+            }
+        })
+    }
+
 
     async create(categoria: Categoria): Promise<Categoria> {
         return await this.CategoriaRepository.save(categoria);

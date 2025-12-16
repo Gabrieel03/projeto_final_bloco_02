@@ -3,7 +3,7 @@ import { Categoria } from "../entities/categoria.entity";
 import { CategoriaService } from "../service/categoria.service";
 
 @Controller('/categoria')
-export class CategoriaController{
+export class CategoriaController {
     constructor(private readonly CategoriaService: CategoriaService) { }
 
     @Get()
@@ -24,6 +24,12 @@ export class CategoriaController{
         return this.CategoriaService.findByNome(nome);
     }
 
+    @Get('/descricao/:descricao')
+    @HttpCode(HttpStatus.OK)
+    fyndByDescricao(@Param('descricao') descricao: string): Promise<Categoria[]> {
+        return this.CategoriaService.findByDescricao(descricao);
+    }
+
     @Post()
     @HttpCode(HttpStatus.CREATED)
     create(@Body() categoria: Categoria): Promise<Categoria> {
@@ -40,5 +46,5 @@ export class CategoriaController{
     @HttpCode(HttpStatus.NO_CONTENT)
     delete(@Param('id', ParseIntPipe) id: number) {
         return this.CategoriaService.delete(id);
-    }   
+    }
 }
